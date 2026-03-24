@@ -1,0 +1,556 @@
+###### read data in  #####
+nndata<-read.table("Desktop/robins/NNdata.txt", header=TRUE)
+summary(nndata)
+nndata$robin_id<-as.factor(nndata$robin_id)
+
+andata<-read.table("Desktop/robins/ANdata.txt", header=TRUE)
+summary(andata)
+andata$robin_id<-as.factor(andata$robin_id)
+
+hqdata<-read.table("Desktop/robins/HQdata.txt", header=TRUE)
+summary(hqdata)
+hqdata$robin_id<-as.factor(hqdata$robin_id)
+
+lqdata<-read.table("Desktop/robins/LQdata.txt", header=TRUE)
+summary(lqdata)
+lqdata$robin_id<-as.factor(lqdata$robin_id)
+
+# are the different variables normally distributed?
+# use shapiro-wilks test - most effective when 10 < n < 50
+
+######### AN normality testing #######
+shapiro.test(andata$p1_nsongs)
+# data were not normally distributed (Shapiro-Wilks test: W = 0.82566, n = 12, P = 0.01862)
+hist(andata$p1_nsongs,breaks=1)  # not transformable
+
+shapiro.test(andata$p2_nsongs)
+# data were not normally distributed (Shapiro-Wilks test: W = 0.81776, n = 12, P = 0.01502)
+hist(andata$p2_nsongs,breaks=5) # not transformable
+
+shapiro.test(andata$totalsongs)
+# data were not normally distributed (Shapiro-Wilks test: W = 0.78549, n = 12, P = 0.006438)
+hist(andata$totalsongs,breaks=5) # not transformable
+
+shapiro.test(andata$p1_songlength)
+# data were normally distributed (Shapiro-Wilks test: W = 0.95232, n = 12, P = 0.6711)
+hist(andata$p1_songlength)
+hist(sqrt(andata$p1_songlength))
+
+shapiro.test(andata$p2_songlength)
+# data were normally distributed (Shapiro-Wilks test: W = 0.9447, n = 12, P = 0.6321)
+hist(andata$p2_songlength)
+
+shapiro.test(andata$meansonglength)
+# data were normally distributed (Shapiro-Wilks test: W = 0.91799, n = 12, P = 0.3759)
+hist(andata$meansonglength)
+
+shapiro.test(andata$nearestdist)
+# data were normally distributed (Shapiro-Wilks test: W = 0.96067, n = 12, P = 0.7934)
+hist(andata$nearestdist)
+
+####### NN normality testing ########
+shapiro.test(nndata$p1_nsongs)
+# data were normally distributed (Shapiro-Wilks test: W = 0.90947, n = 12, P = 0.21)
+hist(nndata$p1_nsongs)
+
+shapiro.test(nndata$p2_nsongs)
+# data were normally distributed (Shapiro-Wilks test: W = 0.86628, n = 12, P = 0.05863)
+hist(nndata$p2_nsongs) #---> NOT normal
+hist(sqrt(nndata$p2_nsongs+0.5),breaks=5)
+
+shapiro.test(nndata$totalsongs)
+# data were normally distributed (Shapiro-Wilks test: W = 0.93798, n = 12, P = 0.4723)
+hist(nndata$totalsongs)
+
+shapiro.test(nndata$p1_songlength)
+# data were not normally distributed (Shapiro-Wilks test: W = 0.81914, n = 12, P = 0.01559)
+hist(nndata$p1_songlength)
+hist(sqrt(nndata$p1_songlength))
+
+shapiro.test(nndata$p2_songlength)
+# data were normally distributed (Shapiro-Wilks test: W = 0.89386, n = 12, P = 0.1553)
+hist(nndata$p2_songlength)
+
+shapiro.test(nndata$meansonglength)
+# data were not normally distributed (Shapiro-Wilks test: W = 0.72632, n = 12, P = 0.001023)
+hist(nndata$meansonglength) # not transformable
+
+shapiro.test(nndata$nearestdist)
+# data were normally distributed (Shapiro-Wilks test: W = 0.9063, n = 12, P = 0.1912)
+hist(nndata$nearestdist)
+
+######## HQ normality testing #########
+shapiro.test(hqdata$p1_nsongs)
+# data were normally distributed (Shapiro-Wilks test: W = 0.90081, n = 12, P = 0.1891)
+hist(hqdata$p1_nsongs, breaks=10) # not normal, not transformable
+
+shapiro.test(hqdata$p2_nsongs)
+# data were normally distributed (Shapiro-Wilks test: W = 0.86794, n = 12, P = 0.07292)
+hist(hqdata$p2_nsongs,breaks=20) # not normal, not transformable
+
+shapiro.test(hqdata$totalsongs)
+# data were normally distributed (Shapiro-Wilks test: W = 0.86699, n = 12, P = 0.0709)
+hist(hqdata$totalsongs,breaks=10) # not transformable
+
+shapiro.test(hqdata$p1_songlength)
+# data were normally distributed (Shapiro-Wilks test: W = 0.9647, n = 12, P = 0.8286)
+hist(hqdata$p1_songlength)
+summary(hqdata$p1_songlength)
+hist(log(hqdata$p1_songlength))
+
+shapiro.test(hqdata$p2_songlength)
+# data were normally distributed (Shapiro-Wilks test: W = 0.91549, n = 12, P = 0.3562)
+hist(hqdata$p2_songlength)
+
+shapiro.test(hqdata$meansonglength)
+# data were normally distributed (Shapiro-Wilks test: W = 0.94193, n = 12, P = 0.6024)
+hist(hqdata$meansonglength)
+hist(log(hqdata$meansonglength),breaks=10)
+
+shapiro.test(hqdata$nearestdist)
+# data were normally distributed (Shapiro-Wilks test: W = 0.94375, n = 12, P = 0.5655)
+hist(hqdata$nearestdist)
+
+########## LQ normality testing ###########
+
+shapiro.test(lqdata$p1_nsongs)
+# data were normally distributed (Shapiro-Wilks test: W = 0.92286, n = 12, P = 0.3432)
+hist(lqdata$p1_nsongs,breaks=5) # not quite normal
+hist(sqrt(lqdata$p1_nsongs+0.5))
+
+shapiro.test(lqdata$p2_nsongs)
+# data were normally distributed (Shapiro-Wilks test: W = 0.90646, n = 12, P = 0.2213)
+hist(lqdata$p2_nsongs,breaks=10)
+summary(lqdata$p2_nsongs)
+hist(sqrt(lqdata$p2_nsongs+0.5))
+
+shapiro.test(lqdata$totalsongs)
+# data were normally distributed (Shapiro-Wilks test: W = 0.90795, n = 12, P = 0.2306)
+hist(lqdata$totalsongs,breaks=5) # NOT normal, not transformable
+
+shapiro.test(lqdata$p1_songlength)
+# data were not normally distributed (Shapiro-Wilks test: W = 0.7405, n = 12, P = 0.002734)
+hist(lqdata$p1_songlength)
+hist(log(lqdata$p1_songlength),breaks=20)
+
+shapiro.test(lqdata$p2_songlength)
+# data were normally distributed (Shapiro-Wilks test: W = 0.92643, n = 12, P = 0.4137)
+hist(lqdata$p2_songlength, breaks=10)
+
+shapiro.test(lqdata$meansonglength)
+# data were not normally distributed (Shapiro-Wilks test: W = 0.73063, n = 12, P = 0.002074)
+hist(lqdata$meansonglength,breaks=20)
+hist(log(lqdata$meansonglength),breaks=20)
+
+shapiro.test(lqdata$nearestdist)
+# data were normally distributed (Shapiro-Wilks test: W = 0.93059, n = 12, P = 0.4168)
+hist(lqdata$nearestdist,breaks=20)
+
+
+##### notes #####
+# we want to carry out paired t-tests
+# assumptions:
+# - pairs are chosen at random
+# - the differences between treatments have a normal distribution
+# variance of samples doesn't matter
+
+# check differences are normally distributed
+
+### an vs nn ####
+hist(sqrt(andata$p1_songlength) - sqrt(nndata$p1_songlength))
+shapiro.test(sqrt(andata$p1_songlength) - sqrt(nndata$p1_songlength))
+# yes, differences are normally distributed
+
+hist(andata$p2_songlength - nndata$p2_songlength)
+shapiro.test(andata$p2_songlength - nndata$p2_songlength)
+# yes, differences are normally distributed
+
+hist(andata$nearestdist - nndata$nearestdist)
+shapiro.test(andata$nearestdist - nndata$nearestdist)
+# yes, differences are normally distributed
+
+### hq vs lq ####
+hist(hqdata$p2_songlength - lqdata$p2_songlength,breaks=8)
+shapiro.test(hqdata$p2_songlength - lqdata$p2_songlength)
+# yes, differences are normally distributed
+
+hist(hqdata$nearestdist - lqdata$nearestdist,breaks=8)
+shapiro.test(hqdata$nearestdist - lqdata$nearestdist)
+# yes, differences are normally distributed
+
+hist(log(hqdata$p1_songlength) - log(lqdata$p1_songlength))
+shapiro.test(log(hqdata$p1_songlength) - log(lqdata$p1_songlength))
+# yes, differences are normally distributed
+
+hist(log(hqdata$meansonglength) - log(lqdata$meansonglength),breaks=8)
+shapiro.test(log(hqdata$meansonglength) - log(lqdata$meansonglength))
+# yes, differences are normally distributed
+
+##### paired t-tests #####
+# format:  t.test(streams$Down,streams$Up,paired=TRUE)
+# if p<0.05 we can reject null hypothesis
+# reporting example: within streams there is a difference between the biodiversity score upstream and downstream of sewage outfalls - it is greater upstream (t15 = 3.05, P = 0.008).
+
+t.test(sqrt(andata$p1_songlength), sqrt(nndata$p1_songlength), paired = TRUE)
+# p = 0.594, not significant
+
+t.test(andata$p2_songlength, nndata$p2_songlength, paired = TRUE)
+# p = 0.3537, not significant
+
+t.test(andata$nearestdist, nndata$nearestdist, paired = TRUE)
+# p = 0.133, not significant
+
+
+t.test(log(hqdata$p1_songlength), log(lqdata$p1_songlength), paired = TRUE)
+# p = 0.9064, not significant
+
+t.test(hqdata$p2_songlength, lqdata$p2_songlength, paired = TRUE)
+# p = 0.1176, not significant
+
+t.test(log(hqdata$meansonglength), log(lqdata$meansonglength), paired = TRUE)
+# p = 0.6895, not significant
+
+t.test(hqdata$nearestdist, lqdata$nearestdist, paired = TRUE)
+# p = 0.1846, not significant
+
+
+#### wilcoxon signed rank tests ####
+
+# wilcoxon.test (variable1, variable2,Paired=TRUE, exact=TRUE)
+
+wilcox.test(andata$p1_nsongs, nndata$p1_nsongs, Paired = TRUE, exact = TRUE)
+# p = 0.5831, not significant
+
+wilcox.test(andata$p2_nsongs, nndata$p2_nsongs, Paired = TRUE, exact = TRUE)
+# p = 0.4177, not significant
+
+wilcox.test(andata$totalsongs, nndata$totalsongs, Paired = TRUE, exact = TRUE)
+# p = 0.644, not significant
+
+wilcox.test(andata$meansonglength, nndata$meansonglength, Paired = TRUE, exact = TRUE)
+# p = 1, not significant
+
+
+wilcox.test(hqdata$p1_nsongs, lqdata$p1_nsongs, Paired = TRUE, exact = TRUE)
+# p = 0.8438, not significant
+
+wilcox.test(hqdata$p2_nsongs, lqdata$p2_nsongs, Paired = TRUE, exact = TRUE)
+# p = 1, not significant
+
+wilcox.test(hqdata$totalsongs, lqdata$totalsongs, Paired = TRUE, exact = TRUE)
+# p = 0.7676, not significant
+
+
+### sign tests ####
+
+install.packages("BSDA")
+library("BSDA")
+
+SIGN.test(andata$p1_nsongs - nndata$p1_nsongs, md = 0, alternative = "two.sided", conf.level = 0.95)
+# p = 1, not significant
+
+SIGN.test(andata$p2_nsongs - nndata$p2_nsongs, md = 0, alternative = "two.sided", conf.level = 0.95)
+# p = 0.7539, not significant
+
+SIGN.test(andata$totalsongs - nndata$totalsongs, md = 0, alternative = "two.sided", conf.level = 0.95)
+# p = 1, not significant
+
+SIGN.test(andata$meansonglength - nndata$meansonglength, md = 0, alternative = "two.sided", conf.level = 0.95)
+# p = 1, not significant
+
+SIGN.test(hqdata$p1_nsongs - lqdata$p1_nsongs, md = 0, alternative = "two.sided", conf.level = 0.95)
+# p = 0.3438, not significant
+
+SIGN.test(hqdata$p2_nsongs - lqdata$p2_nsongs, md = 0, alternative = "two.sided", conf.level = 0.95)
+# p = 0.4531, not significant
+
+SIGN.test(hqdata$totalsongs - lqdata$totalsongs, md = 0, alternative = "two.sided", conf.level = 0.95)
+# p = 0.1094, not significant
+
+
+###### graphs ######
+plot(andata$p1_nsongs, nndata$p1_nsongs, xlab = "AN P1 song count", ylab = "NN P1 song count")
+abline(0,1)
+
+plot(andata$p2_nsongs, nndata$p2_nsongs, xlab = "AN P2 song count", ylab = "NN P2 song count")
+abline(0,1)
+
+plot(andata$totalsongs, nndata$totalsongs, xlab = "AN total song count", ylab = "NN total song count")
+abline(0,1)
+
+plot(andata$p1_songlength, nndata$p1_songlength, xlab = "AN P1 song length", ylab = "NN P1 song length")
+abline(0,1)
+# this one looks slightly more interesting
+
+plot(andata$p2_songlength, nndata$p2_songlength, xlab = "AN P2 song length", ylab = "NN P2 song length")
+abline(0,1)
+# could be significant
+
+plot(andata$meansonglength, nndata$meansonglength, xlab = "AN mean song length", ylab = "NN mean song length")
+abline(0,1)
+# maybe?
+
+plot(andata$nearestdist, nndata$nearestdist, xlab = "AN nearest distance", ylab = "NN nearest distance")
+abline(0,1)
+
+
+plot(hqdata$p1_nsongs, lqdata$p1_nsongs, xlab = "HQ P1 song count", ylab = "LQ P1 song count")
+abline(0,1)
+
+plot(hqdata$p2_nsongs, lqdata$p2_nsongs, xlab = "HQ P2 song count", ylab = "LQ P2 song count")
+abline(0,1)
+
+plot(hqdata$totalsongs, lqdata$totalsongs, xlab = "HQ total song count", ylab = "LQ total song count")
+abline(0,1)
+
+plot(hqdata$p1_songlength, lqdata$p1_songlength, xlab = "HQ P1 song length", ylab = "LQ P1 song length")
+abline(0,1)
+
+plot(hqdata$p2_songlength, lqdata$p2_songlength, xlab = "HQ P2 song length", ylab = "LQ P2 song length")
+abline(0,1)
+
+plot(hqdata$meansonglength, lqdata$meansonglength, xlab = "HQ mean song length", ylab = "LQ mean song length")
+abline(0,1)
+
+plot(hqdata$nearestdist, lqdata$nearestdist, xlab = "HQ nearest distance", ylab = "LQ nearest distance")
+abline(0,1)
+
+### an vs nn graphs #######
+
+install.packages("ggplot2")
+library(ggplot2)
+
+install.packages("tidyr")
+library(tidyr)
+
+
+var3 <- andata$totalsongs
+var4 <- nndata$totalsongs
+df1 <- data.frame(
+  id = 1:length(var3),
+  var3 = var3,
+  var4 = var4)
+df1_long <- pivot_longer(df1, cols = c(var3, var4),
+                         names_to = "condition",
+                         values_to = "value")
+p1 <- ggplot(df1_long, aes(condition, value, group = id)) +
+  geom_point() +
+  geom_line(alpha = 0.5) +
+  scale_x_discrete(labels = c("Noise present", "Noise absent")) +
+  labs(x = "Treatment", y = "Total song count") +
+  theme(axis.title.x = element_text( angle = 0, color="black", size=10, face = "plain"),
+        axis.title.y = element_text( angle = 90, color="black", size=10, face = "plain"),
+        axis.line = element_line(size = 0.25, colour = "black", linetype=1),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank(),
+        plot.background = element_rect(fill = "white"), 
+        panel.background = element_rect(fill = "white", colour="white")) +
+  labs(title = "(a)") +
+  geom_point(size = 1)
+
+
+
+var5 <- andata$meansonglength
+var6 <- nndata$meansonglength
+df2 <- data.frame(
+  id = 1:length(var5),
+  var5 = var5,
+  var6 = var6)
+df2_long <- pivot_longer(df2, cols = c(var5, var6),
+                         names_to = "condition",
+                         values_to = "value")
+p2 <- ggplot(df2_long, aes(condition, value, group = id)) +
+  geom_point() +
+  geom_line(alpha = 0.5) +
+  scale_x_discrete(labels = c("Noise present", "Noise absent")) +
+  labs(x = "Treatment", y = "Mean song length (s)") +
+  theme(axis.title.x = element_text( angle = 0, color="black", size=10, face = "plain"),
+        axis.title.y = element_text( angle = 90, color="black", size=10, face = "plain"),
+        axis.line = element_line(size = 0.25, colour = "black", linetype=1),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank(),
+        plot.background = element_rect(fill = "white"), 
+        panel.background = element_rect(fill = "white", colour="white")) +
+  labs(title = "(b)") +
+  geom_point(size = 1)
+
+
+
+
+var7 <- andata$nearestdist
+var8 <- nndata$nearestdist
+df3 <- data.frame(
+  id = 1:length(var7),
+  var7 = var7,
+  var8 = var8)
+df3_long <- pivot_longer(df3, cols = c(var7, var8),
+                         names_to = "condition",
+                         values_to = "value")
+p3 <- ggplot(df3_long, aes(condition, value, group = id)) +
+  geom_point() +
+  geom_line(alpha = 0.5) +
+  scale_x_discrete(labels = c("Noise present", "Noise absent")) +
+  labs(x = "Treatment", y = "Nearest distance (m)") +
+  theme(axis.title.x = element_text( angle = 0, color="black", size=10, face = "plain"),
+        axis.title.y = element_text( angle = 90, color="black", size=10, face = "plain"),
+        axis.line = element_line(size = 0.25, colour = "black", linetype=1),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank(),
+        plot.background = element_rect(fill = "white"), 
+        panel.background = element_rect(fill = "white", colour="white")) +
+  labs(title = "(c)") +
+  geom_point(size = 1) 
+
+install.packages("patchwork")
+library(patchwork)
+(p1 | p2 | p3) 
+
+
+
+### hq vs lq graphs ####
+
+var9 <- hqdata$totalsongs
+var10 <- lqdata$totalsongs
+df4 <- data.frame(
+  id = 1:length(var9),
+  var9 = var9,
+  var10 = var10)
+df4_long <- pivot_longer(df4, cols = c(var9, var10),
+                         names_to = "condition",
+                         values_to = "value")
+p4 <- ggplot(df4_long, aes(condition, value, group = id)) +
+  geom_point() +
+  geom_line(alpha = 0.5) +
+  scale_x_discrete(labels = c("High", "Low")) +
+  labs(x = "Song complexity", y = "Total song count") +
+  theme(axis.title.x = element_text( angle = 0, color="black", size=10, face = "plain"),
+        axis.title.y = element_text( angle = 90, color="black", size=10, face = "plain"),
+        axis.line = element_line(size = 0.25, colour = "black", linetype=1),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank(),
+        plot.background = element_rect(fill = "white"), 
+        panel.background = element_rect(fill = "white", colour="white")) +
+  labs(title = "(a)") +
+  geom_point(size = 1)
+
+
+var11 <- hqdata$meansonglength
+var12 <- lqdata$meansonglength
+df5 <- data.frame(
+  id = 1:length(var11),
+  var11 = var11,
+  var12 = var12)
+df5_long <- pivot_longer(df5, cols = c(var11, var12),
+                         names_to = "condition",
+                         values_to = "value")
+p5 <- ggplot(df5_long, aes(condition, value, group = id)) +
+  geom_point() +
+  geom_line(alpha = 0.5) +
+  scale_x_discrete(labels = c("High", "Low")) +
+  labs(x = "Song complexity", y = "Mean song length (s)") +
+  theme(axis.title.x = element_text( angle = 0, color="black", size=10, face = "plain"),
+        axis.title.y = element_text( angle = 90, color="black", size=10, face = "plain"),
+        axis.line = element_line(size = 0.25, colour = "black", linetype=1),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank(),
+        plot.background = element_rect(fill = "white"), 
+        panel.background = element_rect(fill = "white", colour="white")) +
+  labs(title = "(b)") +
+  geom_point(size = 1)
+
+
+var13 <- hqdata$nearestdist
+var14 <- lqdata$nearestdist
+df6 <- data.frame(
+  id = 1:length(var13),
+  var13 = var13,
+  var14 = var14)
+df6_long <- pivot_longer(df6, cols = c(var13, var14),
+                         names_to = "condition",
+                         values_to = "value")
+p6 <- ggplot(df6_long, aes(condition, value, group = id)) +
+  geom_point() +
+  geom_line(alpha = 0.5) +
+  scale_x_discrete(labels = c("High", "Low")) +
+  labs(x = "Song complexity", y = "Nearest distance (m)") +
+  theme(axis.title.x = element_text( angle = 0, color="black", size=10, face = "plain"),
+        axis.title.y = element_text( angle = 90, color="black", size=10, face = "plain"),
+        axis.line = element_line(size = 0.25, colour = "black", linetype=1),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank(),
+        plot.background = element_rect(fill = "white"), 
+        panel.background = element_rect(fill = "white", colour="white")) +
+  labs(title = "(c)") +
+  geom_point(size = 1)
+
+(p4 | p5 | p6)
+
+
+#### interaction? ####
+
+fulldata<-read.table("desktop/robins/full robin data.txt", header=TRUE)
+fulldata
+summary(fulldata)
+fulldata$robin_id<-as.factor(fulldata$robin_id)
+fulldata$treatment<-as.factor(fulldata$treatment)
+fulldata$time<-as.factor(fulldata$time)
+fulldata$date<-as.factor(fulldata$date)
+
+# testing nsongs_p1
+nsongs_p1_quality_effect_noise <- fulldata$nsongs_p1[fulldata$treatment == "ANHQ"] - fulldata$nsongs_p1[fulldata$treatment == "ANLQ"]
+nsongs_p1_quality_effect_no_noise <- fulldata$nsongs_p1[fulldata$treatment == "NNHQ"] - fulldata$nsongs_p1[fulldata$treatment == "NNLQ"]
+
+shapiro.test(nsongs_p1_quality_effect_noise) # p = 0.08898, so normal
+shapiro.test(nsongs_p1_quality_effect_no_noise) # p = 0.6083 ,so normal
+
+t.test(nsongs_p1_quality_effect_noise, nsongs_p1_quality_effect_no_noise, paired = TRUE) # p = 0.2792, so not significant
+
+
+# testing nsongs_p2
+nsongs_p2_quality_effect_noise <- fulldata$nsongs_p2[fulldata$treatment == "ANHQ"] - fulldata$nsongs_p2[fulldata$treatment == "ANLQ"]
+nsongs_p2_quality_effect_no_noise <- fulldata$nsongs_p2[fulldata$treatment == "NNHQ"] - fulldata$nsongs_p2[fulldata$treatment == "NNLQ"]
+
+shapiro.test(nsongs_p2_quality_effect_noise) # p = 0.1532, so normal
+shapiro.test(nsongs_p2_quality_effect_no_noise) # p = 0.3105, so normal
+
+t.test(nsongs_p2_quality_effect_noise, nsongs_p2_quality_effect_no_noise, paired = TRUE) # p = 0.6388, so not significant
+
+
+# testing total song count
+totalsongs_quality_effect_noise <- fulldata$total_nsong[fulldata$treatment == "ANHQ"] - fulldata$total_nsong[fulldata$treatment == "ANLQ"]
+totalsongs_quality_effect_no_noise <- fulldata$total_nsong[fulldata$treatment == "NNHQ"] - fulldata$total_nsong[fulldata$treatment == "NNLQ"]
+
+shapiro.test(totalsongs_quality_effect_noise) # p = 0.005354, so not normal
+shapiro.test(totalsongs_quality_effect_no_noise) # p = 0.76, so normal
+
+wilcox.test(totalsongs_quality_effect_noise, totalsongs_quality_effect_no_noise, paired = TRUE) # p = 0.5071, so not significant
+
+
+# testing p1 mean song length
+sl_p1_quality_effect_noise <- fulldata$mean_sl_p1[fulldata$treatment == "ANHQ"] - fulldata$mean_sl_p1[fulldata$treatment == "ANLQ"]
+sl_p1_quality_effect_no_noise <- fulldata$mean_sl_p1[fulldata$treatment == "NNHQ"] - fulldata$mean_sl_p1[fulldata$treatment == "NNLQ"]
+
+shapiro.test(sl_p1_quality_effect_noise) # p = 0.1129, so normal
+shapiro.test(sl_p1_quality_effect_no_noise) # p = 0.2801, so normal
+
+t.test(sl_p1_quality_effect_noise, sl_p1_quality_effect_no_noise, paired = TRUE) # p = 0.4993, so not significant
+
+
+# testing p2 mean song length
+sl_p2_quality_effect_noise <- fulldata$mean_sl_p2[fulldata$treatment == "ANHQ"] - fulldata$mean_sl_p2[fulldata$treatment == "ANLQ"]
+sl_p2_quality_effect_no_noise <- fulldata$mean_sl_p2[fulldata$treatment == "NNHQ"] - fulldata$mean_sl_p2[fulldata$treatment == "NNLQ"]
+
+shapiro.test(sl_p2_quality_effect_noise) # p = 0.5154, so normal
+shapiro.test(sl_p2_quality_effect_no_noise) # p = 0.1489, so normal
+
+t.test(sl_p2_quality_effect_noise, sl_p2_quality_effect_no_noise, paired = TRUE) # p = 0.4244, so not significant
+
+
+# testing nearest distance
+neardist_quality_effect_noise <- fulldata$nearest_dist_m[fulldata$treatment == "ANHQ"] - fulldata$nearest_dist_m[fulldata$treatment == "ANLQ"]
+neardist_quality_effect_no_noise <- fulldata$nearest_dist_m[fulldata$treatment == "NNHQ"] - fulldata$nearest_dist_m[fulldata$treatment == "NNLQ"]
+
+shapiro.test(neardist_quality_effect_noise) # p = 0.8177, so normal
+shapiro.test(neardist_quality_effect_no_noise) # p = 0.3186, so normal
+
+t.test(neardist_quality_effect_noise, neardist_quality_effect_no_noise, paired = TRUE) # p = 0.585, so not significant
